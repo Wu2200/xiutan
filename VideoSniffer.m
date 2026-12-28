@@ -565,7 +565,7 @@
             pan.delegate = self;
             [container addGestureRecognizer:pan];
 
-            NSArray *titles = @[@"Forward", @"Fileball", @"Infuse", @"SenPlayer"];
+            NSArray *titles = @[@"Rex", @"Fileball", @"Infuse", @"SenPlayer"];
             for (NSInteger i = 0; i < titles.count; i++) {
                 NSString *title = titles[i];
                 UIButton *btn = [UIButton buttonWithType:UIButtonTypeCustom];
@@ -582,7 +582,7 @@
                 btn.titleLabel.font = [UIFont systemFontOfSize:12 weight:UIFontWeightBold];
                 [btn setTitle:title forState:UIControlStateNormal];
 
-                if ([title isEqualToString:@"Forward"]) {
+                if ([title isEqualToString:@"Rex"]) {
                     [btn setTitleColor:[UIColor colorWithRed:0.05 green:0.45 blue:0.75 alpha:1.0] forState:UIControlStateNormal];
                 } else if ([title isEqualToString:@"Fileball"]) {
                     [btn setTitleColor:[UIColor colorWithRed:0.15 green:0.52 blue:0.2 alpha:1.0] forState:UIControlStateNormal];
@@ -668,8 +668,8 @@
     NSString *scheme = nil;
     NSString *name = btn.currentTitle;
 
-    if ([name isEqualToString:@"Forward"]) {
-        scheme = [NSString stringWithFormat:@"forward://play?url=%@", encoded];
+    if ([name isEqualToString:@"Rex"]) {
+        scheme = [NSString stringWithFormat:@"rex://play?url=%@", encoded];
     } else if ([name isEqualToString:@"Fileball"]) {
         scheme = [NSString stringWithFormat:@"filebox://play?url=%@", encoded];
     } else if ([name isEqualToString:@"Infuse"]) {
