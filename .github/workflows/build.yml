@@ -7,7 +7,11 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
 
     steps:
       - name: Checkout Code
@@ -31,5 +35,5 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: VideoSniffer-Dylib
+          name: VideoSniffer-Dylib-${{ matrix.os }}
           path: VideoSniffer.dylib
